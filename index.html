@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C1 Advanced English Pre-Test | Academic Evaluation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Academic UI Custom Styles */
+        :root {
+            --oxford-blue: #002147;
+            --crimson: #990000;
+            --parchment: #fdfbf7;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: var(--parchment);
+            color: #333;
+            line-height: 1.6;
+        }
+        .academic-shadow {
+            box-shadow: 0 10px 25px rgba(0, 33, 71, 0.1);
+        }
+        .header-bg {
+            background-color: var(--oxford-blue);
+            color: white;
+            border-bottom: 4px solid var(--crimson);
+        }
+        .text-justify {
+            text-align: justify;
+        }
+        .drop-cap:first-letter {
+            float: left;
+            font-size: 3.5rem;
+            line-height: 0.8;
+            padding-top: 4px;
+            padding-right: 8px;
+            padding-left: 3px;
+            color: var(--oxford-blue);
+            font-weight: bold;
+        }
+        .gap-input {
+            border: none;
+            border-bottom: 1px solid #000;
+            background: transparent;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+            text-align: center;
+            width: 120px;
+            outline: none;
+            margin: 0 5px;
+            transition: border-color 0.3s;
+        }
+        .gap-input:focus {
+            border-bottom: 2px solid var(--crimson);
+            background-color: rgba(255, 255, 0, 0.1);
+        }
+        .radio-label {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 1.5rem;
+            cursor: pointer;
+        }
+        .radio-label input {
+            margin-right: 0.5rem;
+            accent-color: var(--oxford-blue);
+        }
+        .section-title {
+            border-bottom: 2px solid var(--oxford-blue);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--oxford-blue);
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Modal Styles */
+        #custom-modal {
+            display: none;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+        .bar-chart-container {
+            width: 100%;
+            background-color: #e2e8f0;
+            border-radius: 9999px;
+            height: 1.5rem;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        .bar-chart-fill {
+            height: 100%;
+            background-color: var(--oxford-blue);
+            transition: width 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col items-center">
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="flex-1 flex items-center justify-center w-full h-screen fixed top-0 left-0 bg-[var(--parchment)] z-50">
+        <div class="max-w-2xl bg-white p-10 rounded-lg academic-shadow text-center border border-gray-200">
+            <h1 class="text-4xl font-bold text-[var(--oxford-blue)] mb-4 uppercase tracking-wider">C1 Advanced Pre-Test</h1>
+            <h2 class="text-2xl text-gray-700 mb-6 italic">English 3 (E22101)</h2>
+            <div class="mb-8 text-left text-lg bg-gray-50 p-6 rounded border-l-4 border-[var(--crimson)]">
+                <p class="font-bold mb-2">Examination Guidelines:</p>
+                <ul class="list-disc pl-6 mb-4">
+                    <li><strong>Time Limit:</strong> 40 Minutes</li>
+                    <li><strong>Total Questions:</strong> 50 Items</li>
+                    <li><strong>Focus Areas:</strong> Present/Past Tenses, Stative Verbs, Adjective Comparison, Quantifiers, Modal Verbs.</li>
+                </ul>
+                <p class="text-sm text-gray-600">The timer will begin as soon as you click "Commence Examination". The test will auto-submit when the time expires.</p>
+            </div>
+            <button onclick="startTest()" class="bg-[var(--oxford-blue)] hover:bg-blue-900 text-white font-bold py-3 px-8 rounded text-xl transition-colors shadow-lg">
+                Commence Examination
+            </button>
+        </div>
+    </div>
+
+    <!-- Header (Sticky Timer) -->
+    <header id="exam-header" class="w-full header-bg py-4 px-6 sticky top-0 z-40 hidden flex justify-between items-center academic-shadow">
+        <div class="flex items-center space-x-4">
+            <div class="w-10 h-12 bg-white rounded-t-full rounded-b-md flex items-center justify-center text-[var(--crimson)] font-bold text-xl border-2 border-[var(--crimson)]">C1</div>
+            <div>
+                <h1 class="text-2xl font-bold tracking-widest uppercase">Reading and Use of English</h1>
+                <p class="text-sm text-gray-300 italic">Formative Assessment - E22101</p>
+            </div>
+        </div>
+        <div class="bg-white text-[var(--oxford-blue)] px-6 py-2 rounded shadow flex flex-col items-center border border-gray-300">
+            <span class="text-xs font-bold uppercase tracking-widest text-gray-500">Time Remaining</span>
+            <span id="timer-display" class="text-3xl font-bold font-mono">40:00</span>
+        </div>
+    </header>
+
+    <!-- Main Exam Container -->
+    <main id="exam-content" class="w-full max-w-5xl bg-white my-8 p-10 rounded academic-shadow hidden">
+        
+        <form id="exam-form">
+            <!-- PART 1 -->
+            <section class="mb-12">
+                <h2 class="section-title">Part 1: Multiple-Choice Cloze</h2>
+                <p class="italic mb-6 text-lg">For questions <strong>1–24</strong>, read the texts below and decide which answer (A, B, C, or D) best fits each gap. There is an example at the beginning (0).</p>
+
+                <!-- Text 1 -->
+                <div class="bg-gray-50 p-6 rounded border border-gray-200 mb-6">
+                    <h3 class="font-bold text-xl mb-4 text-center">Text 1: The Truth About Multitasking</h3>
+                    <p class="text-lg text-justify mb-4 leading-relaxed">
+                        <span class="drop-cap">M</span>any people (0) <u class="font-bold">claim</u> they are excellent at multitasking. However, cognitive scientists <strong class="text-red-700">(1)</strong> ___ that the human brain cannot focus on two complex tasks simultaneously. Right now, researchers at top universities <strong class="text-red-700">(2)</strong> ___ a series of experiments to prove this phenomenon. They <strong class="text-red-700">(3)</strong> ___ closely at how subjects perform when suddenly distracted by notifications. One interesting finding is that our ability to switch tasks <strong class="text-red-700">(4)</strong> ___ heavily upon the nature and similarity of the tasks involved. I <strong class="text-red-700">(5)</strong> ___ a fascinating article about this at the moment. It <strong class="text-red-700">(6)</strong> ___ that those who multitask the most actually perform the worst on cognitive tests. Interestingly, a small percentage of people <strong class="text-red-700">(7)</strong> ___ to a rare group known as "supertaskers," though scientists <strong class="text-red-700">(8)</strong> ___ still debating the exact neurological reasons for this.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 pl-4 text-lg" id="part1-q1-8">
+                    <!-- Q1-8 dynamically populated or hardcoded for structure -->
+                    <div class="mb-2"><span class="font-bold mr-2">1.</span>
+                        <label class="radio-label"><input type="radio" name="q1" value="A"> A) know</label>
+                        <label class="radio-label"><input type="radio" name="q1" value="B"> B) are knowing</label>
+                        <label class="radio-label"><input type="radio" name="q1" value="C"> C) knows</label>
+                        <label class="radio-label"><input type="radio" name="q1" value="D"> D) have been knowing</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">2.</span>
+                        <label class="radio-label"><input type="radio" name="q2" value="A"> A) conduct</label>
+                        <label class="radio-label"><input type="radio" name="q2" value="B"> B) conducts</label>
+                        <label class="radio-label"><input type="radio" name="q2" value="C"> C) are conducting</label>
+                        <label class="radio-label"><input type="radio" name="q2" value="D"> D) have conducted</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">3.</span>
+                        <label class="radio-label"><input type="radio" name="q3" value="A"> A) look</label>
+                        <label class="radio-label"><input type="radio" name="q3" value="B"> B) are looking</label>
+                        <label class="radio-label"><input type="radio" name="q3" value="C"> C) have looked</label>
+                        <label class="radio-label"><input type="radio" name="q3" value="D"> D) looks</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">4.</span>
+                        <label class="radio-label"><input type="radio" name="q4" value="A"> A) is depending</label>
+                        <label class="radio-label"><input type="radio" name="q4" value="B"> B) depend</label>
+                        <label class="radio-label"><input type="radio" name="q4" value="C"> C) depends</label>
+                        <label class="radio-label"><input type="radio" name="q4" value="D"> D) has depended</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">5.</span>
+                        <label class="radio-label"><input type="radio" name="q5" value="A"> A) read</label>
+                        <label class="radio-label"><input type="radio" name="q5" value="B"> B) am reading</label>
+                        <label class="radio-label"><input type="radio" name="q5" value="C"> C) have read</label>
+                        <label class="radio-label"><input type="radio" name="q5" value="D"> D) reads</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">6.</span>
+                        <label class="radio-label"><input type="radio" name="q6" value="A"> A) is appearing</label>
+                        <label class="radio-label"><input type="radio" name="q6" value="B"> B) appears</label>
+                        <label class="radio-label"><input type="radio" name="q6" value="C"> C) appear</label>
+                        <label class="radio-label"><input type="radio" name="q6" value="D"> D) has appeared</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">7.</span>
+                        <label class="radio-label"><input type="radio" name="q7" value="A"> A) belong</label>
+                        <label class="radio-label"><input type="radio" name="q7" value="B"> B) are belonging</label>
+                        <label class="radio-label"><input type="radio" name="q7" value="C"> C) has belonged</label>
+                        <label class="radio-label"><input type="radio" name="q7" value="D"> D) belongs</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">8.</span>
+                        <label class="radio-label"><input type="radio" name="q8" value="A"> A) be</label>
+                        <label class="radio-label"><input type="radio" name="q8" value="B"> B) is</label>
+                        <label class="radio-label"><input type="radio" name="q8" value="C"> C) are</label>
+                        <label class="radio-label"><input type="radio" name="q8" value="D"> D) have</label>
+                    </div>
+                </div>
+
+                <!-- Text 2 -->
+                <div class="bg-gray-50 p-6 rounded border border-gray-200 mb-6">
+                    <h3 class="font-bold text-xl mb-4 text-center">Text 2: The Lost Expedition</h3>
+                    <p class="text-lg text-justify mb-4 leading-relaxed">
+                        By the time the rescue helicopter finally arrived, the explorers <strong class="text-red-700">(9)</strong> ___ all of their emergency rations. They <strong class="text-red-700">(10)</strong> ___ through the dense, unforgiving jungle for three weeks before they stumbled upon the river. While the expedition leader <strong class="text-red-700">(11)</strong> ___ the topological map, a sudden tropical storm broke out, forcing them to take shelter. The river <strong class="text-red-700">(12)</strong> ___ so much overnight that they couldn't possibly cross it the next morning. Before this disastrous trip, the team <strong class="text-red-700">(13)</strong> ___ several highly successful missions in similar climates without any major incidents. One evening, just as they <strong class="text-red-700">(14)</strong> ___ up their base camp, they heard an unsettling noise coming from the trees. The sound came from a nocturnal creature they <strong class="text-red-700">(15)</strong> ___ before in their entire careers. Eventually, they <strong class="text-red-700">(16)</strong> ___ to signal the search party using a small reflective mirror.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 pl-4 text-lg">
+                    <div class="mb-2"><span class="font-bold mr-2">9.</span>
+                        <label class="radio-label"><input type="radio" name="q9" value="A"> A) consumed</label>
+                        <label class="radio-label"><input type="radio" name="q9" value="B"> B) were consuming</label>
+                        <label class="radio-label"><input type="radio" name="q9" value="C"> C) had consumed</label>
+                        <label class="radio-label"><input type="radio" name="q9" value="D"> D) have consumed</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">10.</span>
+                        <label class="radio-label"><input type="radio" name="q10" value="A"> A) trekked</label>
+                        <label class="radio-label"><input type="radio" name="q10" value="B"> B) were trekking</label>
+                        <label class="radio-label"><input type="radio" name="q10" value="C"> C) had been trekking</label>
+                        <label class="radio-label"><input type="radio" name="q10" value="D"> D) had trekked</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">11.</span>
+                        <label class="radio-label"><input type="radio" name="q11" value="A"> A) studied</label>
+                        <label class="radio-label"><input type="radio" name="q11" value="B"> B) was studying</label>
+                        <label class="radio-label"><input type="radio" name="q11" value="C"> C) had studied</label>
+                        <label class="radio-label"><input type="radio" name="q11" value="D"> D) had been studying</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">12.</span>
+                        <label class="radio-label"><input type="radio" name="q12" value="A"> A) rose</label>
+                        <label class="radio-label"><input type="radio" name="q12" value="B"> B) was rising</label>
+                        <label class="radio-label"><input type="radio" name="q12" value="C"> C) had risen</label>
+                        <label class="radio-label"><input type="radio" name="q12" value="D"> D) has risen</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">13.</span>
+                        <label class="radio-label"><input type="radio" name="q13" value="A"> A) completed</label>
+                        <label class="radio-label"><input type="radio" name="q13" value="B"> B) were completing</label>
+                        <label class="radio-label"><input type="radio" name="q13" value="C"> C) had completed</label>
+                        <label class="radio-label"><input type="radio" name="q13" value="D"> D) have completed</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">14.</span>
+                        <label class="radio-label"><input type="radio" name="q14" value="A"> A) set</label>
+                        <label class="radio-label"><input type="radio" name="q14" value="B"> B) were setting</label>
+                        <label class="radio-label"><input type="radio" name="q14" value="C"> C) had set</label>
+                        <label class="radio-label"><input type="radio" name="q14" value="D"> D) had been setting</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">15.</span>
+                        <label class="radio-label"><input type="radio" name="q15" value="A"> A) never saw</label>
+                        <label class="radio-label"><input type="radio" name="q15" value="B"> B) were never seeing</label>
+                        <label class="radio-label"><input type="radio" name="q15" value="C"> C) had never seen</label>
+                        <label class="radio-label"><input type="radio" name="q15" value="D"> D) have never seen</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">16.</span>
+                        <label class="radio-label"><input type="radio" name="q16" value="A"> A) managed</label>
+                        <label class="radio-label"><input type="radio" name="q16" value="B"> B) were managing</label>
+                        <label class="radio-label"><input type="radio" name="q16" value="C"> C) had managed</label>
+                        <label class="radio-label"><input type="radio" name="q16" value="D"> D) had been managing</label>
+                    </div>
+                </div>
+
+                <!-- Text 3 -->
+                <div class="bg-gray-50 p-6 rounded border border-gray-200 mb-6">
+                    <h3 class="font-bold text-xl mb-4 text-center">Text 3: Navigating City Life</h3>
+                    <p class="text-lg text-justify mb-4 leading-relaxed">
+                        There is <strong class="text-red-700">(17)</strong> ___ doubt that living in a major metropolitan area can be incredibly stressful. A vast <strong class="text-red-700">(18)</strong> ___ of urban residents frequently complain about the exhausting daily commute. If you live in the suburbs, you <strong class="text-red-700">(19)</strong> ___ to leave exceptionally early if you want to avoid the rush hour gridlock. I saw my colleague waiting furiously at the bus stop this morning, so he <strong class="text-red-700">(20)</strong> ___ have missed his usual train. Because of aggressive urban development, there is hardly <strong class="text-red-700">(21)</strong> ___ green space left in the downtown district. Consequently, the city council received a great <strong class="text-red-700">(22)</strong> ___ of criticism regarding the noise and pollution levels last month. If you wanted a quiet place to settle down, you really <strong class="text-red-700">(23)</strong> ___ have done more research before signing the lease. Unfortunately, <strong class="text-red-700">(24)</strong> ___ of the two apartments we viewed yesterday met our basic requirements.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 pl-4 text-lg">
+                    <div class="mb-2"><span class="font-bold mr-2">17.</span>
+                        <label class="radio-label"><input type="radio" name="q17" value="A"> A) little</label>
+                        <label class="radio-label"><input type="radio" name="q17" value="B"> B) a little</label>
+                        <label class="radio-label"><input type="radio" name="q17" value="C"> C) few</label>
+                        <label class="radio-label"><input type="radio" name="q17" value="D"> D) a few</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">18.</span>
+                        <label class="radio-label"><input type="radio" name="q18" value="A"> A) quantity</label>
+                        <label class="radio-label"><input type="radio" name="q18" value="B"> B) majority</label>
+                        <label class="radio-label"><input type="radio" name="q18" value="C"> C) amount</label>
+                        <label class="radio-label"><input type="radio" name="q18" value="D"> D) deal</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">19.</span>
+                        <label class="radio-label"><input type="radio" name="q19" value="A"> A) should</label>
+                        <label class="radio-label"><input type="radio" name="q19" value="B"> B) ought</label>
+                        <label class="radio-label"><input type="radio" name="q19" value="C"> C) must</label>
+                        <label class="radio-label"><input type="radio" name="q19" value="D"> D) had better</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">20.</span>
+                        <label class="radio-label"><input type="radio" name="q20" value="A"> A) must</label>
+                        <label class="radio-label"><input type="radio" name="q20" value="B"> B) can't</label>
+                        <label class="radio-label"><input type="radio" name="q20" value="C"> C) shouldn't</label>
+                        <label class="radio-label"><input type="radio" name="q20" value="D"> D) wouldn't</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">21.</span>
+                        <label class="radio-label"><input type="radio" name="q21" value="A"> A) some</label>
+                        <label class="radio-label"><input type="radio" name="q21" value="B"> B) none</label>
+                        <label class="radio-label"><input type="radio" name="q21" value="C"> C) any</label>
+                        <label class="radio-label"><input type="radio" name="q21" value="D"> D) no</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">22.</span>
+                        <label class="radio-label"><input type="radio" name="q22" value="A"> A) deal</label>
+                        <label class="radio-label"><input type="radio" name="q22" value="B"> B) number</label>
+                        <label class="radio-label"><input type="radio" name="q22" value="C"> C) many</label>
+                        <label class="radio-label"><input type="radio" name="q22" value="D"> D) majority</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">23.</span>
+                        <label class="radio-label"><input type="radio" name="q23" value="A"> A) could</label>
+                        <label class="radio-label"><input type="radio" name="q23" value="B"> B) should</label>
+                        <label class="radio-label"><input type="radio" name="q23" value="C"> C) must</label>
+                        <label class="radio-label"><input type="radio" name="q23" value="D"> D) would</label>
+                    </div>
+                    <div class="mb-2"><span class="font-bold mr-2">24.</span>
+                        <label class="radio-label"><input type="radio" name="q24" value="A"> A) both</label>
+                        <label class="radio-label"><input type="radio" name="q24" value="B"> B) either</label>
+                        <label class="radio-label"><input type="radio" name="q24" value="C"> C) none</label>
+                        <label class="radio-label"><input type="radio" name="q24" value="D"> D) neither</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PART 2 -->
+            <section class="mb-12">
+                <h2 class="section-title">Part 2: Open Cloze</h2>
+                <p class="italic mb-6 text-lg">For questions <strong>25–40</strong>, read the texts below and think of the word which best fits each gap. Use only <strong>one</strong> word in each gap.</p>
+
+                <!-- Text 4 -->
+                <div class="bg-gray-50 p-6 rounded border border-gray-200 mb-6 text-lg leading-loose text-justify">
+                    <h3 class="font-bold text-xl mb-4 text-center">Text 4: The Future of Electric Vehicles</h3>
+                    <p class="mb-4">
+                        Electric vehicles (EVs) are becoming considerably <strong class="text-red-700">(25)</strong> <input type="text" name="q25" class="gap-input" autocomplete="off"> popular today than they were a decade ago. In the past, early EV models were nowhere <strong class="text-red-700">(26)</strong> <input type="text" name="q26" class="gap-input" autocomplete="off"> as efficient or reliable as traditional petrol cars. However, modern battery technology is <strong class="text-red-700">(27)</strong> <input type="text" name="q27" class="gap-input" autocomplete="off"> far the most advanced we have ever seen, making electric vehicles a <strong class="text-red-700">(28)</strong> <input type="text" name="q28" class="gap-input" autocomplete="off"> deal more practical for everyday, long-distance use.
+                    </p>
+                    <p>
+                        Despite these massive improvements, there are still a <strong class="text-red-700">(29)</strong> <input type="text" name="q29" class="gap-input" autocomplete="off"> challenges for the industry to overcome. Many consumers feel that fast-charging stations are getting harder and <strong class="text-red-700">(30)</strong> <input type="text" name="q30" class="gap-input" autocomplete="off"> to locate during peak holiday travel seasons. Furthermore, the upfront cost of an EV remains substantially <strong class="text-red-700">(31)</strong> <input type="text" name="q31" class="gap-input" autocomplete="off"> than that of a standard combustion-engine car, which unfortunately deters a vast <strong class="text-red-700">(32)</strong> <input type="text" name="q32" class="gap-input" autocomplete="off"> of potential middle-income buyers from making the switch.
+                    </p>
+                </div>
+
+                <!-- Text 5 -->
+                <div class="bg-gray-50 p-6 rounded border border-gray-200 mb-6 text-lg leading-loose text-justify">
+                    <h3 class="font-bold text-xl mb-4 text-center">Text 5: A Historic Discovery</h3>
+                    <p class="mb-4">
+                        When the archaeologists finally breached the limestone doors of the tomb, they immediately realised they <strong class="text-red-700">(33)</strong> <input type="text" name="q33" class="gap-input" autocomplete="off"> made a monumental historical discovery. They <strong class="text-red-700">(34)</strong> <input type="text" name="q34" class="gap-input" autocomplete="off"> been carefully excavating the surrounding desert site for over five years before finding the hidden chamber. The lead researcher, who <strong class="text-red-700">(35)</strong> <input type="text" name="q35" class="gap-input" autocomplete="off"> currently writing a comprehensive book about the expedition, stated that the artifacts <strong class="text-red-700">(36)</strong> <input type="text" name="q36" class="gap-input" autocomplete="off"> have belonged to ancient royalty, judging by the exquisite gold craftsmanship and rare jewels.
+                    </p>
+                    <p>
+                        "We <strong class="text-red-700">(37)</strong> <input type="text" name="q37" class="gap-input" autocomplete="off"> always finding new pieces of broken pottery out here, but this is entirely different," she explained to the international press yesterday. While the team <strong class="text-red-700">(38)</strong> <input type="text" name="q38" class="gap-input" autocomplete="off"> meticulously documenting the find inside the tomb, a sudden partial collapse of the ceiling occurred. The structural engineers <strong class="text-red-700">(39)</strong> <input type="text" name="q39" class="gap-input" autocomplete="off"> to have reinforced the ancient walls earlier in the week, but thankfully no one was injured. Now, the entire team <strong class="text-red-700">(40)</strong> <input type="text" name="q40" class="gap-input" autocomplete="off"> strictly required to wait for official safety clearance before they can safely resume their excavation work.
+                    </p>
+                </div>
+            </section>
+
+            <!-- PART 4 -->
+            <section class="mb-12">
+                <h2 class="section-title">Part 4: Key Word Transformation</h2>
+                <p class="italic mb-6 text-lg">For questions <strong>41–50</strong>, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. <strong>Do not change the word given.</strong> You must use between <strong>three and six words</strong>, including the word given.</p>
+
+                <div class="space-y-6 text-lg">
+                    <!-- Q41 -->
+                    <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                        <p class="mb-2"><strong class="mr-2 text-red-700">41.</strong> It’s impossible that you saw Jane at the conference; she is currently in Paris.</p>
+                        <p class="font-bold text-xl my-2 text-center">HAVE</p>
+                        <p>You <input type="text" name="q41" class="gap-input !w-64" autocomplete="off"> Jane at the conference; she is currently in Paris.</p>
+                    </div>
+                    <!-- Q42 -->
+                    <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                        <p class="mb-2"><strong class="mr-2 text-red-700">42.</strong> The marketing campaign was not nearly as successful as the board had anticipated.</p>
+                        <p class="font-bold text-xl my-2 text-center">NOWHERE</p>
+                        <p>The marketing campaign was <input type="text" name="q42" class="gap-input !w-64" autocomplete="off"> successful as the board had anticipated.</p>
+                    </div>
+                    <!-- Q43 -->
+                    <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                        <p class="mb-2"><strong class="mr-2 text-red-700">43.</strong> I deeply regret not studying harder for my C1 Advanced certification exam.</p>
+                        <p class="font-bold text-xl my-2 text-center">SHOULD</p>
+                        <p>I <input type="text" name="q43" class="gap-input !w-64" autocomplete="off"> harder for my C1 Advanced certification exam.</p>
+                    </div>
+                    <!-- Q44 -->
+                    <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                        <p class="mb-2"><strong class="mr-2 text-red-700">44.</strong> He started working on this financial report at 8 AM and it is now 12 PM.</p>
+                        <p class="font-bold text-xl my-2 text-center">BEEN</p>
+                        <p>He <input type="text" name="q44" class="gap-input !w-64" autocomplete="off"> on this financial report for four hours.</p>
+                    </div>
+                    <!-- Q45 -->
+                    <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                        <p class="mb-2"><strong class="mr-2 text-red-700">45.</strong> The head chef is tasting the soup because he wants to check the seasoning.</p>
+                        <p class="font-bold text-xl my-2 text-center">TASTES</p>
+                        <p>The head chef is checking <input type="text" name="q45" class="gap-input !w-64" autocomplete="off"> to see if it needs more salt.</p>
+                    </div>
+                    <!-- Q46 -->
+                    <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                        <p class="mb-2"><strong class="mr-2 text-red-700">46.</strong> When we finally arrived at the cinema, the film was already playing.</p>
+                        <p class="font-bold text-xl my-2 text-center">HAD</p>
+                        <p>By the time we arrived at the cinema, <input type="text" name="q46" class="gap-input !w-64" autocomplete="off">.</p>
+                    </div>
+                    <!-- Q47 -->
+                    <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                        <p class="mb-2"><strong class="mr-2 text-red-700">47.</strong> This is undeniably the most beautiful Renaissance painting I have ever seen.</p>
+                        <p class="font-bold text-xl my-2 text-center">FAR</p>
+                        <p>This painting is <input type="text" name="q47" class="gap-input !w-64" autocomplete="off"> beautiful Renaissance artwork I have ever seen.</p>
+                    </div>
+                    <!-- Q48 -->
+                    <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                        <p class="mb-2"><strong class="mr-2 text-red-700">48.</strong> I am absolutely sure it rained heavily last night because all the streets are flooded.</p>
+                        <p class="font-bold text-xl my-2 text-center">MUST</p>
+                        <p>It <input type="text" name="q48" class="gap-input !w-64" autocomplete="off"> heavily last night because all the streets are flooded.</p>
+                    </div>
+                    <!-- Q49 -->
+                    <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                        <p class="mb-2"><strong class="mr-2 text-red-700">49.</strong> The commuters waited for the delayed train for nearly an hour before it arrived.</p>
+                        <p class="font-bold text-xl my-2 text-center">WAITING</p>
+                        <p>The commuters <input type="text" name="q49" class="gap-input !w-64" autocomplete="off"> nearly an hour before the delayed train finally arrived.</p>
+                    </div>
+                    <!-- Q50 -->
+                    <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                        <p class="mb-2"><strong class="mr-2 text-red-700">50.</strong> The company does not own that expensive commercial property anymore.</p>
+                        <p class="font-bold text-xl my-2 text-center">BELONG</p>
+                        <p>That expensive commercial property <input type="text" name="q50" class="gap-input !w-64" autocomplete="off"> the company anymore.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="mt-10 pt-6 border-t-2 border-gray-300 text-center">
+                <button type="button" onclick="submitTest()" class="bg-[var(--oxford-blue)] hover:bg-blue-900 text-white font-bold py-4 px-12 rounded-lg text-2xl transition-colors shadow-lg uppercase tracking-wider">
+                    Submit Examination
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Custom Modal for Results & Download -->
+    <div id="custom-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden w-full h-full">
+        <div class="bg-white rounded-lg shadow-2xl p-8 max-w-2xl w-full border-t-8 border-[var(--oxford-blue)]">
+            <h2 class="text-3xl font-bold text-[var(--oxford-blue)] mb-2 uppercase text-center">Examination Concluded</h2>
+            <p class="text-center text-gray-600 mb-6 italic">Your responses have been recorded and graded automatically.</p>
+            
+            <div class="bg-gray-50 p-6 rounded mb-6 border border-gray-200">
+                <div class="text-center mb-4">
+                    <span class="text-gray-500 font-bold uppercase tracking-widest text-sm">Total Score</span>
+                    <div class="text-5xl font-bold text-[var(--crimson)] mt-1" id="final-score-display">0 / 50</div>
+                </div>
+                
+                <h3 class="font-bold text-[var(--oxford-blue)] mt-6 mb-2 border-b border-gray-300 pb-1">Performance Overview</h3>
+                <div id="performance-bars" class="space-y-3">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <p class="text-center text-gray-700 mb-6 font-bold">
+                A comprehensive analytical report detailing your strengths, weaknesses, and lesson recommendations is ready.
+            </p>
+
+            <div class="flex justify-center space-x-4">
+                <button onclick="downloadWordReport()" class="bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-6 rounded shadow flex items-center transition-colors">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Download Analytics Report (.doc)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Answer Key Mapping
+        const answerKey = {
+            q1: "A", q2: "C", q3: "B", q4: "C", q5: "B", q6: "B", q7: "A", q8: "C",
+            q9: "C", q10: "C", q11: "B", q12: "C", q13: "C", q14: "B", q15: "C", q16: "A",
+            q17: "A", q18: "B", q19: "B", q20: "A", q21: "C", q22: "A", q23: "B", q24: "D",
+            q25: ["more"],
+            q26: ["near"],
+            q27: ["by"],
+            q28: ["great", "good"],
+            q29: ["few"],
+            q30: ["harder"],
+            q31: ["higher", "greater", "more"],
+            q32: ["number"],
+            q33: ["had"],
+            q34: ["had"],
+            q35: ["is"],
+            q36: ["must"],
+            q37: ["are"],
+            q38: ["were"],
+            q39: ["ought"],
+            q40: ["is"],
+            q41: ["can't have seen", "couldn't have seen", "cannot have seen"],
+            q42: ["nowhere near as"],
+            q43: ["should have studied"],
+            q44: ["has been working"],
+            q45: ["how the soup tastes"],
+            q46: ["the film had already started"],
+            q47: ["by far the most"],
+            q48: ["must have rained"],
+            q49: ["had been waiting for"],
+            q50: ["does not belong to", "doesn't belong to"]
+        };
+
+        // Grammar Categories for Sectional Analysis
+        const categories = {
+            "Present Tenses & Stative Verbs": { ids: ['q1','q2','q3','q4','q5','q6','q7','q8'], total: 8 },
+            "Past Tenses": { ids: ['q9','q10','q11','q12','q13','q14','q15','q16'], total: 8 },
+            "Modals & Quantifiers (Part 1)": { ids: ['q17','q18','q19','q20','q21','q22','q23','q24'], total: 8 },
+            "Comparisons & Quantifiers (Part 2)": { ids: ['q25','q26','q27','q28','q29','q30','q31','q32'], total: 8 },
+            "Tenses & Modals (Part 2)": { ids: ['q33','q34','q35','q36','q37','q38','q39','q40'], total: 8 },
+            "Key Word Transformations (Mixed)": { ids: ['q41','q42','q43','q44','q45','q46','q47','q48','q49','q50'], total: 10 }
+        };
+
+        // Global State
+        let timerInterval;
+        let timeRemaining = 40 * 60; // 40 minutes in seconds
+        let gradingResults = {};
+
+        function startTest() {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('exam-header').classList.remove('hidden');
+            document.getElementById('exam-content').classList.remove('hidden');
+            
+            // Start Timer
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                let m = Math.floor(timeRemaining / 60);
+                let s = timeRemaining % 60;
+                document.getElementById('timer-display').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                
+                if (timeRemaining <= 300) {
+                    document.getElementById('timer-display').classList.add('text-red-500', 'animate-pulse');
+                }
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitTest();
+                }
+            }, 1000);
+        }
+
+        function checkAnswer(id, val) {
+            let correctAns = answerKey[id];
+            if (Array.isArray(correctAns)) {
+                // Text input matching
+                val = val.trim().toLowerCase().replace(/\s+/g, ' '); // Normalize spaces
+                return correctAns.some(ans => ans.toLowerCase() === val);
+            } else {
+                // Radio button matching
+                return val === correctAns;
+            }
+        }
+
+        function submitTest() {
+            clearInterval(timerInterval);
+            const form = document.getElementById('exam-form');
+            const formData = new FormData(form);
+            
+            let totalCorrect = 0;
+            let sectionScores = {};
+
+            // Initialize scores
+            for (let cat in categories) {
+                sectionScores[cat] = { correct: 0, total: categories[cat].total, items: [] };
+            }
+
+            // Grade questions
+            for (let i = 1; i <= 50; i++) {
+                let qid = `q${i}`;
+                let userVal = formData.get(qid) || "";
+                let isCorrect = checkAnswer(qid, userVal);
+                
+                if (isCorrect) totalCorrect++;
+
+                // Map to category
+                for (let cat in categories) {
+                    if (categories[cat].ids.includes(qid)) {
+                        if (isCorrect) sectionScores[cat].correct++;
+                        sectionScores[cat].items.push({ id: qid, val: userVal, correct: isCorrect, expected: answerKey[qid] });
+                        break;
+                    }
+                }
+            }
+
+            gradingResults = {
+                totalScore: totalCorrect,
+                maxScore: 50,
+                percentage: (totalCorrect / 50) * 100,
+                sections: sectionScores
+            };
+
+            displayResultsModal();
+        }
+
+        function displayResultsModal() {
+            document.getElementById('exam-header').classList.add('hidden');
+            document.getElementById('exam-content').classList.add('hidden');
+            const modal = document.getElementById('custom-modal');
+            modal.style.display = 'flex';
+
+            document.getElementById('final-score-display').innerText = `${gradingResults.totalScore} / ${gradingResults.maxScore}`;
+
+            const barsContainer = document.getElementById('performance-bars');
+            barsContainer.innerHTML = '';
+
+            for (const [cat, data] of Object.entries(gradingResults.sections)) {
+                let percent = (data.correct / data.total) * 100;
+                let colorClass = percent >= 80 ? 'bg-green-600' : (percent >= 50 ? 'bg-yellow-500' : 'bg-red-600');
+                
+                barsContainer.innerHTML += `
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-bold text-gray-700">${cat}</span>
+                            <span class="font-bold">${data.correct}/${data.total} (${Math.round(percent)}%)</span>
+                        </div>
+                        <div class="bar-chart-container">
+                            <div class="bar-chart-fill ${colorClass}" style="width: 0%"></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Trigger animation
+            setTimeout(() => {
+                const bars = document.querySelectorAll('.bar-chart-fill');
+                let i = 0;
+                for (const cat in gradingResults.sections) {
+                    let percent = (gradingResults.sections[cat].correct / gradingResults.sections[cat].total) * 100;
+                    bars[i].style.width = `${percent}%`;
+                    i++;
+                }
+            }, 100);
+        }
+
+        function getAnalysisText(percent) {
+            if (percent >= 80) return { title: "Strength", desc: "Excellent command. Maintain current practice." };
+            if (percent >= 50) return { title: "Satisfactory", desc: "Good understanding, but requires targeted review to eliminate persistent errors." };
+            return { title: "Area for Improvement", desc: "Requires intensive study and foundational review in this grammatical area." };
+        }
+
+        function generateHTMLForWord() {
+            let html = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>Student Analytical Report</title>
+                    <style>
+                        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; }
+                        h1 { color: #002147; text-align: center; border-bottom: 2px solid #990000; padding-bottom: 5px; }
+                        h2 { color: #002147; margin-top: 20px; font-size: 14pt;}
+                        table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 20px; }
+                        th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+                        th { background-color: #002147; color: #ffffff; }
+                        .score-highlight { font-size: 16pt; font-weight: bold; color: #990000; text-align: center; }
+                        .strength { color: green; font-weight: bold; }
+                        .improve { color: red; font-weight: bold; }
+                    </style>
+                </head>
+                <body>
+                    <h1>C1 Advanced Pre-Test: Analytical Report</h1>
+                    <p><strong>Course:</strong> English 3 (E22101)<br>
+                    <strong>Assessment Focus:</strong> Grammar & Use of English<br>
+                    <strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+                    
+                    <p class="score-highlight">Total Score: ${gradingResults.totalScore} / 50 (${Math.round(gradingResults.percentage)}%)</p>
+                    
+                    <h2>Sectional Performance Analysis</h2>
+                    <table>
+                        <tr>
+                            <th>Grammar Category</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                            <th>Recommendation</th>
+                        </tr>
+            `;
+
+            for (const [cat, data] of Object.entries(gradingResults.sections)) {
+                let percent = (data.correct / data.total) * 100;
+                let analysis = getAnalysisText(percent);
+                let statusClass = percent >= 80 ? 'strength' : (percent < 50 ? 'improve' : '');
+                
+                html += `
+                        <tr>
+                            <td><strong>${cat}</strong></td>
+                            <td>${data.correct}/${data.total} (${Math.round(percent)}%)</td>
+                            <td class="${statusClass}">${analysis.title}</td>
+                            <td>${analysis.desc}</td>
+                        </tr>
+                `;
+            }
+
+            html += `
+                    </table>
+                    
+                    <h2>Detailed Item-Wise Breakdown (Areas of Error)</h2>
+                    <p>The following details highlight the specific questions where errors occurred to facilitate targeted lesson planning.</p>
+                    <ul>
+            `;
+
+            let hasErrors = false;
+            for (const [cat, data] of Object.entries(gradingResults.sections)) {
+                let mistakes = data.items.filter(item => !item.correct);
+                if (mistakes.length > 0) {
+                    hasErrors = true;
+                    html += `<li><strong>${cat}:</strong> Errors in items: ${mistakes.map(m => m.id.replace('q','')).join(', ')}.</li>`;
+                }
+            }
+            if(!hasErrors){
+                html += `<li>No errors recorded. Perfect performance.</li>`;
+            }
+
+            html += `
+                    </ul>
+                    
+                    <br><br>
+                    <p><em>Generated automatically by the C1 Academic Evaluation Engine for tailored 2-month lesson planning.</em></p>
+                </body>
+                </html>
+            `;
+            return html;
+        }
+
+        function downloadWordReport() {
+            const htmlContent = generateHTMLForWord();
+            const blob = new Blob(['\ufeff', htmlContent], {
+                type: 'application/msword'
+            });
+            
+            // Create a link element, hide it, direct it towards the blob, and then 'click' it programatically
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `C1_Student_Analytical_Report_${new Date().getTime()}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
